@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ArbitrageX — Millisecond Arbitrage. Maximum Alpha.</title>
+  <meta name="description" content="Premium cross-exchange arbitrage bot for Bitget and Bybit. Real-time spread detection, auto-execution, and Telegram alerts."/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>⚡</text></svg>"/>
+</head>
+<body>
+
+<!-- Grain overlay -->
+<div class="grain"></div>
+
+<!-- Particle canvas -->
+<canvas id="particles" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></canvas>
+
+<!-- ═══════════════════════════ NAVIGATION ═══════════════════════════ -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="nav-brand">
+      <div class="nav-logo">⚡</div>
+      <span class="nav-brand-text">ArbitrageX</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#showcase">Dashboard</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#stats">Performance</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#cta" class="btn-primary">Get Started →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<section id="hero">
+  <!-- Background orbs -->
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <!-- Grid background -->
+  <div class="hero-grid"></div>
+
+  <!-- Floating shapes -->
+  <div class="hero-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+  </div>
+
+  <div class="container hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Live on Bitget &amp; Bybit
+    </div>
+
+    <h1 class="hero-title">
+      <span class="line">Millisecond Arbitrage.</span>
+      <span class="line"><span class="gradient-text">Maximum Alpha.</span></span>
+    </h1>
+
+    <p class="hero-subtitle">
+      A blazing-fast cross-exchange arbitrage engine that detects price discrepancies 
+      between Bitget and Bybit in real-time, executes trades in milliseconds, 
+      and delivers pure profit — fully automated.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">
+        Launch Bot ⚡
+      </a>
+      <a href="#showcase" class="btn-secondary">
+        View Dashboard ↓
+      </a>
+    </div>
+
+    <div class="hero-stats-bar">
+      <div class="hero-stat">
+        <div class="hero-stat-value"><span class="accent">&lt;50</span>ms</div>
+        <div class="hero-stat-label">Execution Speed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">24<span class="accent">/7</span></div>
+        <div class="hero-stat-label">Uptime</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value"><span class="accent">6</span> Agents</div>
+        <div class="hero-stat-label">Async Pipeline</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value"><span class="accent">0.20</span>%</div>
+        <div class="hero-stat-label">Roundtrip Fee</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ DASHBOARD SHOWCASE ═══════════════════════════ -->
+<section id="showcase">
+  <div class="container">
+    <div class="reveal">
+      <p class="showcase-label">Live Dashboard</p>
+      <h2 class="showcase-heading">
+        Real-Time <span class="gradient-text">Command Center</span>
+      </h2>
+    </div>
+
+    <div class="dashboard-frame reveal-scale delay-2">
+      <div class="dashboard-card">
+        <img src="assets/dashboard.png" alt="ArbitrageX Live Dashboard — ETH Arbitrage between Bitget and Bybit" loading="lazy"/>
+      </div>
+
+      <!-- Floating badges -->
+      <div class="showcase-badge badge-spread">
+        <div class="showcase-badge-icon">📈</div>
+        <div>
+          <div>Live Spread Monitor</div>
+          <div class="badge-info">Real-time gauge visualization</div>
+        </div>
+      </div>
+
+      <div class="showcase-badge badge-speed">
+        <div class="showcase-badge-icon">⚡</div>
+        <div>
+          <div>Auto-Execution</div>
+          <div class="badge-info">&lt;50ms order placement</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FEATURES ═══════════════════════════ -->
+<section id="features">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Features</p>
+      <h2 class="section-title">Engineered for <span class="gradient-text">Performance</span></h2>
+      <p class="section-desc">
+        Six async agents work in concert — scanning orderbooks, computing spreads, 
+        executing trades, and managing risk — all in real-time.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card reveal delay-1">
+        <div class="feature-icon purple">📊</div>
+        <h3 class="feature-title">Live Spread Detection</h3>
+        <p class="feature-desc">
+          WebSocket feeds from both exchanges stream bid/ask data continuously. 
+          The math engine computes net spreads after fees in microseconds.
+        </p>
+      </div>
+
+      <div class="feature-card reveal delay-2">
+        <div class="feature-icon green">⚡</div>
+        <h3 class="feature-title">Auto-Execution Engine</h3>
+        <p class="feature-desc">
+          When a profitable spread is detected, simultaneous buy and sell orders 
+          fire across exchanges — capturing alpha before the window closes.
+        </p>
+      </div>
+
+      <div class="feature-card reveal delay-3">
+        <div class="feature-icon blue">🔔</div>
+        <h3 class="feature-title">Telegram Alerts</h3>
+        <p class="feature-desc">
+          Instant Telegram notifications for every trade, signal, and error. 
+          Stay informed 24/7, even when you're away from your terminal.
+        </p>
+      </div>
+
+      <div class="feature-card reveal delay-4">
+        <div class="feature-icon amber">⚖️</div>
+        <h3 class="feature-title">Balance Rebalancer</h3>
+        <p class="feature-desc">
+          Automated drift detection between exchanges. Alerts when one side 
+          drops below threshold, keeping your capital optimally distributed.
+        </p>
+      </div>
+
+      <div class="feature-card reveal delay-5">
+        <div class="feature-icon rose">🛡️</div>
+        <h3 class="feature-title">Risk Controls</h3>
+        <p class="feature-desc">
+          Rate limiters, cooldown periods, and configurable thresholds prevent 
+          over-trading. Dry-run mode lets you test without risking capital.
+        </p>
+      </div>
+
+      <div class="feature-card reveal delay-6">
+        <div class="feature-icon cyan">📡</div>
+        <h3 class="feature-title">Multi-Exchange Support</h3>
+        <p class="feature-desc">
+          Modular architecture supports Bitget and Bybit with extensible 
+          feed adapters — easily add more exchanges as needed.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ARCHITECTURE ═══════════════════════════ -->
+<section id="architecture">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <p class="section-label">Architecture</p>
+      <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+      <p class="section-desc" style="margin:0 auto 20px">
+        Six async agents orchestrated by a single event loop — 
+        zero blocking, maximum throughput.
+      </p>
+    </div>
+
+    <div class="arch-flow">
+      <div class="arch-node reveal delay-1">
+        <div class="arch-node-icon purple">🔌</div>
+        <div class="arch-node-title">Bitget Feed</div>
+        <div class="arch-node-sub mono">WebSocket v2</div>
+      </div>
+
+      <div class="arch-line reveal delay-2"></div>
+
+      <div class="arch-node reveal delay-2">
+        <div class="arch-node-icon green">🧮</div>
+        <div class="arch-node-title">Math Engine</div>
+        <div class="arch-node-sub mono">Spread Calc</div>
+      </div>
+
+      <div class="arch-line reveal delay-3"></div>
+
+      <div class="arch-node reveal delay-3">
+        <div class="arch-node-icon amber">⚡</div>
+        <div class="arch-node-title">Exec Engine</div>
+        <div class="arch-node-sub mono">Order Router</div>
+      </div>
+
+      <div class="arch-line reveal delay-4"></div>
+
+      <div class="arch-node reveal delay-4">
+        <div class="arch-node-icon blue">🔌</div>
+        <div class="arch-node-title">Bybit Feed</div>
+        <div class="arch-node-sub mono">WebSocket v5</div>
+      </div>
+    </div>
+
+    <!-- Secondary agents row -->
+    <div class="arch-flow" style="margin-top:32px">
+      <div class="arch-node reveal delay-5">
+        <div class="arch-node-icon purple" style="background:linear-gradient(135deg,#f59e0b18,#f59e0b08);color:#f59e0b;">💰</div>
+        <div class="arch-node-title">Balance Checker</div>
+        <div class="arch-node-sub mono">Drift Monitor</div>
+      </div>
+
+      <div class="arch-line reveal delay-6"></div>
+
+      <div class="arch-node reveal delay-6">
+        <div class="arch-node-icon purple" style="background:linear-gradient(135deg,#22d3ee18,#22d3ee08);color:#22d3ee;">⚖️</div>
+        <div class="arch-node-title">Rebalancer</div>
+        <div class="arch-node-sub mono">Auto-Balance</div>
+      </div>
+
+      <div class="arch-line reveal delay-7"></div>
+
+      <div class="arch-node reveal delay-7">
+        <div class="arch-node-icon purple" style="background:linear-gradient(135deg,#f4364818,#f4364808);color:#f43648;">🔔</div>
+        <div class="arch-node-title">Alert System</div>
+        <div class="arch-node-sub mono">Telegram Bot</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ STATS ═══════════════════════════ -->
+<section id="stats">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:64px">
+      <p class="section-label">Performance</p>
+      <h2 class="section-title">Built for <span class="gradient-text">Speed</span></h2>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card reveal delay-1">
+        <div class="stat-number" data-count="50" data-prefix="<" data-suffix="ms">&lt;50ms</div>
+        <div class="stat-label">Execution Latency</div>
+      </div>
+
+      <div class="stat-card reveal delay-2">
+        <div class="stat-number" data-count="600" data-suffix="ms">600ms</div>
+        <div class="stat-label">Poll Interval</div>
+      </div>
+
+      <div class="stat-card reveal delay-3">
+        <div class="stat-number" data-count="6" data-suffix=" Agents">6 Agents</div>
+        <div class="stat-label">Async Pipeline</div>
+      </div>
+
+      <div class="stat-card reveal delay-4">
+        <div class="stat-number" data-count="2" data-suffix=" CEXes">2 CEXes</div>
+        <div class="stat-label">Exchanges Connected</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CODE PREVIEW ═══════════════════════════ -->
+<section id="code-preview" style="padding:60px 0 120px">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:48px">
+      <p class="section-label">Under the Hood</p>
+      <h2 class="section-title">Clean <span class="gradient-text">Python</span> Architecture</h2>
+    </div>
+
+    <div class="reveal-scale delay-2" style="max-width:700px;margin:0 auto">
+      <div style="background:#0a0a10;border:1px solid #ffffff08;border-radius:16px;overflow:hidden">
+        <!-- Window chrome -->
+        <div style="display:flex;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid #ffffff06">
+          <div style="width:12px;height:12px;border-radius:50%;background:#ff5f5680"></div>
+          <div style="width:12px;height:12px;border-radius:50%;background:#ffbd2e80"></div>
+          <div style="width:12px;height:12px;border-radius:50%;background:#27c93f80"></div>
+          <span class="mono" style="margin-left:12px;font-size:11px;color:#3a3a4a">main.py</span>
+        </div>
+        <!-- Code -->
+        <pre style="padding:24px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.8;overflow-x:auto;color:#6a6a7a"><code><span style="color:#c792ea">async def</span> <span style="color:#82aaff">main</span><span style="color:#babed8">()</span> <span style="color:#c792ea">-></span> <span style="color:#ffcb6b">None</span><span style="color:#babed8">:</span>
+    <span style="color:#546e7a"># Shared queues</span>
+    <span style="color:#babed8">ob_queue</span>   <span style="color:#89ddff">=</span> <span style="color:#82aaff">asyncio</span><span style="color:#babed8">.</span><span style="color:#82aaff">Queue</span><span style="color:#babed8">(</span><span style="color:#f78c6c">maxsize</span><span style="color:#89ddff">=</span><span style="color:#f78c6c">2048</span><span style="color:#babed8">)</span>
+    <span style="color:#babed8">exec_queue</span> <span style="color:#89ddff">=</span> <span style="color:#82aaff">asyncio</span><span style="color:#babed8">.</span><span style="color:#82aaff">Queue</span><span style="color:#babed8">(</span><span style="color:#f78c6c">maxsize</span><span style="color:#89ddff">=</span><span style="color:#f78c6c">256</span><span style="color:#babed8">)</span>
+
+    <span style="color:#546e7a"># Launch 6 async agents</span>
+    <span style="color:#babed8">tasks</span> <span style="color:#89ddff">=</span> <span style="color:#babed8">[</span>
+        <span style="color:#82aaff">asyncio</span><span style="color:#babed8">.</span><span style="color:#82aaff">create_task</span><span style="color:#babed8">(</span><span style="color:#82aaff">run_bitget_feed</span><span style="color:#babed8">(</span><span style="color:#babed8">ob_queue</span><span style="color:#babed8">)),</span>
+        <span style="color:#82aaff">asyncio</span><span style="color:#babed8">.</span><span style="color:#82aaff">create_task</span><span style="color:#babed8">(</span><span style="color:#82aaff">run_bybit_feed</span><span style="color:#babed8">(</span><span style="color:#babed8">ob_queue</span><span style="color:#babed8">)),</span>
+        <span style="color:#82aaff">asyncio</span><span style="color:#babed8">.</span><span style="color:#82aaff">create_task</span><span style="color:#babed8">(</span><span style="color:#82aaff">run_math_engine</span><span style="color:#babed8">(</span><span style="color:#babed8">ob_queue</span><span style="color:#babed8">,</span> <span style="color:#babed8">exec_queue</span><span style="color:#babed8">)),</span>
+        <span style="color:#82aaff">asyncio</span><span style="color:#babed8">.</span><span style="color:#82aaff">create_task</span><span style="color:#babed8">(</span><span style="color:#82aaff">run_execution_engine</span><span style="color:#babed8">(</span><span style="color:#babed8">exec_queue</span><span style="color:#babed8">)),</span>
+        <span style="color:#82aaff">asyncio</span><span style="color:#babed8">.</span><span style="color:#82aaff">create_task</span><span style="color:#babed8">(</span><span style="color:#82aaff">run_balance_checker</span><span style="color:#babed8">()),</span>
+        <span style="color:#82aaff">asyncio</span><span style="color:#babed8">.</span><span style="color:#82aaff">create_task</span><span style="color:#babed8">(</span><span style="color:#82aaff">run_rebalancer</span><span style="color:#babed8">()),</span>
+    <span style="color:#babed8">]</span>
+    <span style="color:#82aaff">print</span><span style="color:#babed8">(</span><span style="color:#c3e88d">"All 6 agents launched."</span><span style="color:#babed8">)</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CTA ═══════════════════════════ -->
+<section id="cta">
+  <div class="cta-orb"></div>
+  <div class="container">
+    <div class="reveal">
+      <h2 class="cta-title">
+        Ready to Capture <span class="gradient-text">Alpha</span>?
+      </h2>
+      <p class="cta-desc">
+        Deploy the arbitrage engine in dry-run mode, connect your 
+        API keys, and start profiting from cross-exchange spreads.
+      </p>
+    </div>
+
+    <div class="cta-actions reveal delay-2">
+      <a href="#" class="btn-glow">
+        ⚡ Deploy Now
+      </a>
+      <a href="https://github.com" target="_blank" class="btn-secondary">
+        View on GitHub →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <div class="footer-logo">⚡</div>
+      <span class="footer-copy">© 2026 ArbitrageX. All rights reserved.</span>
+    </div>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#">Documentation</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
